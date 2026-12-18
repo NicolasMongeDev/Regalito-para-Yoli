@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Deseos y Personalidad Navideña 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8efe0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ====== Paleta navideña tierna ====== */
+:root{
+  --crema:#fbf3e4; --crema2:#f3e4cb; --vino:#8c2f3e; --vino-s:#b9505f;
+  --pino:#8fb59a; --pino-d:#4f7a5f; --oro:#d4a94f; --texto:#4a2b30;
+  --font:"Fredoka","Nunito",ui-rounded,"Segoe UI Rounded",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:var(--font);color:var(--texto);background:linear-gradient(170deg,var(--crema),var(--crema2));overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px rgba(140,47,62,.25);animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(200deg)}}
+#bar{position:fixed;top:0;left:0;right:0;height:10px;background:rgba(140,47,62,.12);z-index:5;padding-top:env(safe-area-inset-top,0)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pino),var(--oro),var(--vino-s));border-radius:0 8px 8px 0;transition:width .5s}
+#bar b{position:absolute;top:-1px;font-size:14px;transition:left .5s;transform:translateX(-50%)}
+main{position:relative;z-index:1;height:100%;padding:calc(env(safe-area-inset-top,0px) + 26px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex}
+.screen{display:none;margin:auto;width:100%;max-width:460px;max-height:100%;overflow-y:auto;background:rgba(255,252,245,.93);border:2px solid var(--oro);border-radius:28px;padding:22px 20px;box-shadow:0 10px 30px rgba(140,47,62,.18);text-align:center}
+.screen.on{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+h1{font-size:26px;color:var(--vino);margin:6px 0 10px;line-height:1.2}
+h2{font-size:21px;color:var(--vino);margin:4px 0 8px;line-height:1.25}
+p{margin:0 0 12px;line-height:1.45}
+.emoji{font-size:54px;line-height:1}
+.btn{font:inherit;font-weight:500;font-size:17px;border:0;border-radius:999px;padding:13px 26px;margin:6px 4px 0;background:var(--vino);color:#fff;box-shadow:0 4px 0 #5e1b27;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5e1b27}
+.btn.alt{background:var(--pino-d);box-shadow:0 4px 0 #34553f}
+.btn.ghost{background:transparent;color:var(--vino);box-shadow:none;border:2px solid var(--vino-s);font-size:15px;padding:9px 18px}
+.btn:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.chip{font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:2px solid var(--pino);background:#fff;color:var(--texto);cursor:pointer}
+.chip.sel{background:var(--pino);color:#fff;border-color:var(--pino-d)}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--crema2);border-radius:16px;background:#fff;color:var(--texto);resize:none}
+textarea:focus{outline:none;border-color:var(--vino-s)}
+small{color:#8a6a6e}
+/* ====== Calibración ====== */
+.calwrap{touch-action:none;margin:12px 0}
+#calRect{width:62%;height:200px;margin:0 auto;border:2px dashed var(--vino);border-top:2px solid var(--vino);border-radius:0 0 12px 12px;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#fbe9ea 8px,#fbe9ea 16px);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--vino)}
+#calRange{width:100%;margin:6px 0;accent-color:var(--vino)}
+#s5,#s6{margin:0 auto auto}
+#calArea{overflow:hidden}
+/* ====== Medidor ====== */
+.meter{touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;gap:12px;margin:8px 0}
+.ctrl{display:flex;align-items:center;gap:12px}
+.ctrl button{width:60px;height:60px;border-radius:50%;border:0;background:var(--pino);color:#fff;font:600 32px var(--font);box-shadow:0 4px 0 var(--pino-d);touch-action:none}
+.ctrl button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pino-d)}
+#track{flex:1;height:16px;border-radius:8px;background:rgba(79,122,95,.25);position:relative;touch-action:none}
+#thumb{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--vino);border:4px solid var(--oro);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.stage{flex:none;position:relative;border-radius:20px;background:linear-gradient(180deg,#fff,#fdf1f2);border:2px dashed var(--vino-s);overflow:hidden}
+.pbar{position:absolute;left:8%;right:8%;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--vino),var(--vino-s));box-shadow:0 0 8px rgba(140,47,62,.35)}
+#read{position:absolute;bottom:3px;left:0;right:0;font-size:12px;color:var(--vino-s);opacity:.8}
+/* ====== Modal ====== */
+#modal{position:fixed;inset:0;z-index:20;background:rgba(74,43,48,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+#modal .box{background:var(--crema);border:3px solid var(--oro);border-radius:28px;padding:22px;max-width:380px;text-align:center;animation:pop .5s;position:relative;overflow:hidden}
+.ring{width:170px;height:170px;margin:0 auto;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+.spark{animation:tw 1.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes tw{50%{opacity:.2;transform:scale(.4)}}
+.conf{position:absolute;top:-12px;width:9px;height:14px;animation:cf linear forwards;z-index:30}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
+/* ====== Resumen ====== */
+.sum{text-align:left;background:#fff;border-radius:18px;padding:12px 14px;margin:10px 0;font-size:14.5px;line-height:1.4}
+.sum b{color:var(--vino)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--pino-d);color:#fff;padding:10px 18px;border-radius:999px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.flake,.ring,.spark{animation:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div id="bar"><i></i><b>🎄</b></div>
+<main id="app"></main>
+<div id="modal"><div class="box">
+  <svg class="ring" viewBox="0 0 200 200" aria-label="Anillo">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".5" stop-color="#d4a94f"/><stop offset="1" stop-color="#a77a24"/></linearGradient></defs>
+    <ellipse cx="100" cy="128" rx="58" ry="52" fill="none" stroke="url(#g)" stroke-width="16"/>
+    <polygon points="100,22 126,52 100,84 74,52" fill="#e8f6ff" stroke="#9fc9e0" stroke-width="3"/>
+    <polygon points="100,22 112,52 100,84" fill="#fff" opacity=".7"/>
+    <path class="spark" d="M30 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#d4a94f"/>
+    <path class="spark" style="animation-delay:.4s" d="M168 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#d4a94f"/>
+    <path class="spark" style="animation-delay:.8s" d="M160 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#b9505f"/>
+  </svg>
+  <h2>¡Felicidades! 🎉</h2>
+  <p>Te ganaste un <b>vale por un anillo carísimo</b> para el futuro, cuando te lo proponga 💍<br><small>(guarda este cupón, no caduca)</small></p>
+  <button class="btn" id="modalOk">¡Lo guardo! ✨</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ Estado global ============ */
+const S = { step:0, answers:{}, pxPorMm:6.0, calibrated:false, mm:16.0 };
+const MM_MIN = 10, MM_MAX = 30;            // rango del medidor
+const CARD_MM = 53.98;                      // lado corto de una tarjeta estándar (ISO 7810 ID-1)
+const FALLBACK_PX_MM = 6.0;                 // valor razonable para móviles (~152 dpi CSS)
+
+/* Preguntas abiertas (sin respuestas incorrectas) */
+const QS = [
+  {k:'plan',   e:'🎄', t:'¿Cuál sería tu plan ideal de Navidad?', o:['Maratón de pelis ☕','Cena en familia 🍽️','Escapada los dos ✈️','Pijama y mantita 🧸'], ph:'Cuéntame tu plan soñado…'},
+  {k:'dulce',  e:'🍫', t:'¿Tu postre o bebida navideña favorita?', o:['Panetón 🍞','Chocolate caliente 🍫','Galletas 🍪','Ponche 🍷'], ph:'O escribe la tuya…'},
+  {k:'cita',   e:'🎁', t:'Un regalo simbólico o cita soñada', o:['Una carta ✉️','Cena romántica 🕯️','Un viaje 🌎','Algo hecho a mano 🧶'], ph:'¿Qué te haría feliz?'},
+  {k:'deseo',  e:'🌟', t:'Un deseo para el próximo año', o:['Salud 💪','Viajar mucho 🌍','Más abrazos 🤗','Cumplir metas 🎯'], ph:'Pide tu deseo a la estrella…'}
+];
+const TOTAL = 8; // pantallas 0..7
+
+const app = document.getElementById('app');
+const $ = (s,r=document)=>r.querySelector(s);
+const toast = m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* ============ Nieve ============ */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const sn=$('#snow');
+  for(let i=0;i<26;i++){
+    const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.3?'❄':'•';
+    f.style.left=Math.random()*100+'vw'; f.style.fontSize=(8+Math.random()*14)+'px';
+    f.style.animationDuration=(9+Math.random()*10)+'s'; f.style.animationDelay=(-Math.random()*15)+'s';
+    sn.appendChild(f);
+  }
+})();
+
+/* ============ Construcción de pantallas ============ */
+function build(){
+  let h='';
+  h+=`<section class="screen" id="s0"><div class="emoji">🎅🏻</div><h1>Deseos y Personalidad Navideña</h1>
+  <p>Hola, mi amor 💌 Preparé un mini test navideño solo para ti. <b>No hay respuestas incorrectas</b>, solo respuestas tuyas.</p>
+  <p><small>Tarda unos 2 minutos. ¡Ponte cómoda!</small></p>
+  <button class="btn" data-go="1">Empezar 🎁</button></section>`;
+  QS.forEach((q,i)=>{
+    h+=`<section class="screen" id="s${i+1}"><div class="emoji">${q.e}</div><h2>${q.t}</h2>
+    <div class="chips" data-k="${q.k}">${q.o.map(o=>`<button class="chip" type="button">${o}</button>`).join('')}</div>
+    <textarea rows="2" id="t_${q.k}" placeholder="${q.ph}"></textarea>
+    <div><button class="btn ghost" data-go="${i}">Atrás</button><button class="btn" data-go="${i+2}" data-need="${q.k}">Siguiente</button></div></section>`;
+  });
+  h+=`<section class="screen" id="s5"><h2>🔮 Ajuste mágico del premio</h2>
+  <div class="calwrap"><input type="range" id="calRange" min="100" max="400" step="1"></div>
+  <small id="calInfo"></small>
+  <div><button class="btn ghost" id="calSkip">Saltar</button><button class="btn" id="calOk">Listo ✔</button></div>
+  <p style="font-size:14px;margin-top:10px">Para que el premio se vea de su <b>tamaño real</b>, pon una tarjeta (DNI o bancaria) <b>de pie</b>, con su borde superior alineado con la línea de arriba del rectángulo. Desliza la barra hasta que el borde de abajo del rectángulo coincida con el de la tarjeta.</p>
+  <div id="calArea"><div id="calRect">tarjeta 💳</div></div></section>`;
+  h+=`<section class="screen" id="s6"><h2>🧿 Mide tu talla secreta de amuleto</h2>
+  <p style="font-size:14px">Apoya el <b>dedo anular de tu mano derecha</b> <b>en horizontal</b>, entre las dos barras. Ajusta con la barra de abajo hasta que lo rocen justo, sin apretar.</p>
+  <div class="meter" id="meter">
+    <div class="stage" id="stage"><div class="pbar" id="bL"></div><div class="pbar" id="bR"></div><div id="read"></div></div>
+    <div class="ctrl"><button id="minus" type="button" aria-label="Menos">−</button>
+      <div id="track"><div id="thumb"></div></div>
+      <button id="plus" type="button" aria-label="Más">+</button></div>
+  </div>
+  <button class="btn" id="measOk">Enviar medida</button></section>`;
+  h+=`<section class="screen" id="s7"><div class="emoji">💝</div><h2>¡Tu postal navideña!</h2>
+  <div class="sum" id="summary"></div>
+  <button class="btn alt" id="wa">Enviar por WhatsApp 💬</button>
+  <button class="btn" id="dl">Descargar tarjetita 🖼️</button>
+  <button class="btn ghost" id="js">Copiar respaldo JSON</button></section>`;
+  app.innerHTML=h;
+}
+
+/* ============ Navegación ============ */
+function go(n){
+  S.step=n;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $('#s'+n).classList.add('on'); $('#s'+n).scrollTop=0;
+  const p=n/(TOTAL-1)*100; $('#bar i').style.width=p+'%'; $('#bar b').style.left=Math.max(p,3)+'%';
+  if(n===5) initCal();
+  if(n===6) initMeter();
+  if(n===7) renderSummary();
+}
+function saveQ(k){
+  const chips=[...document.querySelectorAll(`[data-k="${k}"] .sel`)].map(c=>c.textContent);
+  const txt=$('#t_'+k).value.trim();
+  S.answers[k]=[...chips,txt].filter(Boolean).join(' — ');
+}
+
+/* ============ Calibración ============ */
+function initCal(){
+  const r=$('#calRange'), vmax=Math.min(window.innerHeight-200, 520);
+  r.max=vmax; r.min=Math.min(100,vmax-20);
+  $('#calArea').style.height=(vmax+10)+'px'; // altura fija: el borde superior nunca se mueve
+  if(!r.dataset.init){ r.value=Math.min(Math.round(CARD_MM*FALLBACK_PX_MM), vmax); r.dataset.init=1; }
+  const upd=()=>{ $('#calRect').style.height=r.value+'px'; $('#calInfo').textContent='Alto en pantalla: '+r.value+' px  →  '+(r.value/CARD_MM).toFixed(2)+' px por mm'; };
+  r.oninput=upd; upd();
+}
+
+/* ============ Medidor de dedo ============ */
+function setMM(v){
+  S.mm=Math.min(MM_MAX,Math.max(MM_MIN,Math.round(v*10)/10));
+  const gap=S.mm*S.pxPorMm, st=$('#stage');
+  st.style.height=Math.max(240,MM_MAX*S.pxPorMm+50)+'px'; const cy=st.clientHeight/2;
+  $('#bL').style.top=(cy-gap/2-12)+'px'; $('#bR').style.top=(cy+gap/2)+'px'; // el hueco entre bordes internos = gap exacto
+  const pct=(S.mm-MM_MIN)/(MM_MAX-MM_MIN);
+  const tr=$('#track'); $('#thumb').style.left=(pct*tr.clientWidth)+'px';
+  $('#read').textContent=S.mm.toFixed(1)+' mm · '+(S.mm/10).toFixed(2)+' cm';
+}
+function initMeter(){
+  // Si la separación máxima no cabe en el escenario, se reduce el rango de visualización de forma segura
+  setTimeout(()=>setMM(S.mm),30);
+}
+function bindMeter(){
+  const tr=$('#track');
+  const fromY=e=>{const b=tr.getBoundingClientRect();const p=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));setMM(MM_MIN+p*(MM_MAX-MM_MIN))};
+  tr.addEventListener('pointerdown',e=>{tr.setPointerCapture(e.pointerId);fromY(e);tr._d=1});
+  tr.addEventListener('pointermove',e=>{if(tr._d)fromY(e)});
+  ['pointerup','pointercancel'].forEach(ev=>tr.addEventListener(ev,()=>tr._d=0));
+  // Botones +/- con 0.1 mm por paso y repetición al mantener
+  [['plus',.1],['minus',-.1]].forEach(([id,d])=>{
+    const b=$('#'+id); let t,iv;
+    const stop=()=>{clearTimeout(t);clearInterval(iv)};
+    b.addEventListener('pointerdown',e=>{e.preventDefault();setMM(S.mm+d);t=setTimeout(()=>iv=setInterval(()=>setMM(S.mm+d),60),350)});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  });
+  // Evita scroll/zoom accidental dentro del medidor
+  $('#meter').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  window.addEventListener('resize',()=>{if(S.step===6)setMM(S.mm)});
+}
+
+/* ============ Confeti y modal ============ */
+function confetti(){
+  const cols=['#d4a94f','#8c2f3e','#8fb59a','#b9505f','#fff'];
+  for(let i=0;i<50;i++){
+    const c=document.createElement('i'); c.className='conf';
+    c.style.left=Math.random()*100+'vw'; c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(2+Math.random()*2.5)+'s'; c.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),5500);
+  }
+}
+
+/* ============ Resumen / WhatsApp / Imagen / JSON ============ */
+const LBL={plan:'Plan ideal de Navidad',dulce:'Postre/bebida favorita',cita:'Regalo o cita soñada',deseo:'Deseo para el próximo año'};
+function medida(){ const d=S.mm, c=(Math.PI*d).toFixed(1); return {mm:d.toFixed(1), cm:(d/10).toFixed(2), circ:c}; }
+function renderSummary(){
+  $('#summary').innerHTML=QS.map(q=>`<div><b>${LBL[q.k]}:</b> ${esc(S.answers[q.k]||'—')}</div>`).join('');
+}
+const MORSE={'0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','.':'.-.-.-','A':'.-','C':'-.-.','L':'.-..','M':'--','N':'-.','O':'---'};
+/* Medida en código morse: "16.4MM CAL" (o NOCAL si no calibró). Palabras separadas por " / " */
+function morse(){const t=medida().mm+'MM '+(S.calibrated?'CAL':'NOCAL');return t.split(' ').map(w=>[...w].map(c=>MORSE[c]).join(' ')).join(' / ')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function textoResumen(){
+  const m=medida();
+  return `🎄 *Deseos y Personalidad Navideña* 🎄\n\n`+
+    QS.map(q=>`${q.e} *${LBL[q.k]}:* ${S.answers[q.k]||'—'}`).join('\n')+
+    `\n\n📻 *Código secreto:* ${morse()}\n\n✨ Con cariño ✨`;
+}
+function jsonResumen(){
+  const m=medida();
+  return JSON.stringify({respuestas:S.answers,dedo_anular:{diametro_mm:+m.mm,diametro_cm:+m.cm,circunferencia_mm:+m.circ},calibrada:S.calibrated,px_por_mm:+S.pxPorMm.toFixed(3),fecha:new Date().toISOString()},null,2);
+}
+function wrap(ctx,text,x,y,maxW,lh){
+  const words=text.split(' '); let line='';
+  for(const w of words){
+    const t=line+w+' ';
+    if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line.trim(),x,y);line=w+' ';y+=lh}else line=t;
+  }
+  ctx.fillText(line.trim(),x,y); return y+lh;
+}
+function postal(){
+  const W=1080,H=1500,c=document.createElement('canvas'); c.width=W;c.height=H; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#fbf3e4'); g.addColorStop(1,'#f3e4cb'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.strokeStyle='#d4a94f'; x.lineWidth=10; x.strokeRect(36,36,W-72,H-72);
+  x.strokeStyle='#8c2f3e'; x.lineWidth=3; x.strokeRect(58,58,W-116,H-116);
+  for(let i=0;i<40;i++){x.fillStyle='rgba(143,181,154,.5)';x.beginPath();x.arc(Math.random()*W,Math.random()*H,3+Math.random()*5,0,7);x.fill()}
+  x.textAlign='center'; x.fillStyle='#8c2f3e'; x.font='600 64px Fredoka, sans-serif'; x.fillText('🎄 Mi postal navideña 🎄',W/2,170);
+  x.font='400 40px Fredoka, sans-serif'; x.textAlign='left'; let y=270;
+  QS.forEach(q=>{
+    x.fillStyle='#4f7a5f'; x.font='600 38px Fredoka, sans-serif'; x.fillText(q.e+' '+LBL[q.k],110,y); y+=52;
+    x.fillStyle='#4a2b30'; x.font='400 38px Fredoka, sans-serif'; y=wrap(x,S.answers[q.k]||'—',110,y,W-220,50)+26;
+  });
+  x.textAlign='center'; x.fillStyle='#4f7a5f'; x.font='400 30px Fredoka, sans-serif'; wrap(x,'📻 '+morse(),W/2,y+20,W-260,44);
+  x.textAlign='center'; x.fillStyle='#d4a94f'; x.font='600 46px Fredoka, sans-serif'; x.fillText('✨ Vale por un anillo carísimo ✨',W/2,H-180);
+  x.fillStyle='#8c2f3e'; x.font='400 34px Fredoka, sans-serif'; x.fillText('Feliz Navidad, mi amor ❤',W/2,H-120);
+  return c;
+}
+
+/* ============ Eventos ============ */
+function bind(){
+  app.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip'); if(chip){chip.classList.toggle('sel');return}
+    const b=e.target.closest('[data-go]'); if(!b) return;
+    const cur=S.step; if(cur>=1&&cur<=4) saveQ(QS[cur-1].k);
+    go(+b.dataset.go);
+  });
+  $('#calOk').onclick=()=>{S.pxPorMm=$('#calRange').value/CARD_MM; S.calibrated=true; go(6)};
+  $('#calSkip').onclick=()=>{S.pxPorMm=FALLBACK_PX_MM; S.calibrated=false; go(6)};
+  $('#measOk').onclick=()=>{$('#modal').classList.add('on'); confetti()};
+  $('#modalOk').onclick=()=>{$('#modal').classList.remove('on'); go(7)};
+  $('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(textoResumen()),'_blank');
+  $('#dl').onclick=()=>{
+    const c=postal(); c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='postal-navidena.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Tarjetita descargada 💝')});
+  };
+  $('#js').onclick=async()=>{
+    try{await navigator.clipboard.writeText(jsonResumen());toast('JSON copiado ✔')}
+    catch(_){const t=document.createElement('textarea');t.value=jsonResumen();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('JSON copiado ✔')}
+  };
+  bindMeter();
+}
+
+build(); bind(); go(0);
+</script>
+</body>
+</html>
